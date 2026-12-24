@@ -151,7 +151,7 @@ The bundle installer protects user configurations across uninstalls and upgrades
 
 ## 5. Uninstallation
 
-The bundle installs a unified uninstaller executable to `C:\Program Files\Datalogic\Aladdin SDS\Uninstall.exe` and registers it in Windows **Installed Apps / Add or Remove Programs** (`HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\Aladdin SDS`).
+The bundle installs a unified uninstaller executable to `C:\Program Files\Datalogic\AladdinSDS-Bundle\Uninstall.exe` and registers it in Windows **Installed Apps / Add or Remove Programs** (`HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\Aladdin SDS`).
 
 ### A. Interactive GUI Uninstallation
 Launch `Uninstall.exe` directly or click **Uninstall** in Windows Settings:
@@ -170,26 +170,26 @@ For automated enterprise deprovisioning and fleet management via Microsoft SCCM,
 #### PowerShell Examples
 ```powershell
 # Default: Uninstalls ALL components (Core, Updater, Update Service, and Driver):
-$p = Start-Process -FilePath "C:\Program Files\Datalogic\Aladdin SDS\Uninstall.exe" -ArgumentList "/S" -Wait -PassThru
+$p = Start-Process -FilePath "C:\Program Files\Datalogic\AladdinSDS-Bundle\Uninstall.exe" -ArgumentList "/S" -Wait -PassThru
 Write-Host "Uninstall Exit Code: $($p.ExitCode)"
 
 # Safe POS Removal: Uninstalls services but PRESERVES the USB-COM Driver:
-$p = Start-Process -FilePath "C:\Program Files\Datalogic\Aladdin SDS\Uninstall.exe" -ArgumentList "/S", "/KEEP_DRIVER" -Wait -PassThru
+$p = Start-Process -FilePath "C:\Program Files\Datalogic\AladdinSDS-Bundle\Uninstall.exe" -ArgumentList "/S", "/KEEP_DRIVER" -Wait -PassThru
 Write-Host "Uninstall Exit Code: $($p.ExitCode)"
 
 # Selective: Remove ONLY the Core application (preserves Updater and Driver):
-$p = Start-Process -FilePath "C:\Program Files\Datalogic\Aladdin SDS\Uninstall.exe" -ArgumentList "/S", "/ONLY_CORE" -Wait -PassThru
+$p = Start-Process -FilePath "C:\Program Files\Datalogic\AladdinSDS-Bundle\Uninstall.exe" -ArgumentList "/S", "/ONLY_CORE" -Wait -PassThru
 Write-Host "Uninstall Exit Code: $($p.ExitCode)"
 ```
 
 #### Command Prompt (CMD) Examples
 ```cmd
 REM Default: Uninstalls ALL components:
-start /wait "" "C:\Program Files\Datalogic\Aladdin SDS\Uninstall.exe" /S
+start /wait "" C:\Program Files\Datalogic\AladdinSDS-Bundle\Uninstall.exe" /S
 echo Uninstall Exit Code: %ERRORLEVEL%
 
 REM Safe POS Removal: Preserves the USB-COM Driver for active scanners:
-start /wait "" "C:\Program Files\Datalogic\Aladdin SDS\Uninstall.exe" /S /KEEP_DRIVER
+start /wait "" "C:\Program Files\Datalogic\AladdinSDS-Bundle\Uninstall.exe" /S /KEEP_DRIVER
 echo Uninstall Exit Code: %ERRORLEVEL%
 ```
 
